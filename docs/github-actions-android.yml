@@ -1,0 +1,58 @@
+name: ساخت APK اندروید بازار خیاو
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: آماده‌سازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: آماده‌سازی Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: نصب وابستگی‌ها
+        run: npm install
+
+      - name: آماده‌سازی www و افزودن سکوی اندروید
+        run: |
+          npm run prepare:www
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: ساخت APK آزمایشی (debug)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: بارگذاری APK به‌عنوان خروجی اجرا
+        uses: actions/upload-artifact@v4
+        with:
+          name: bazarxiyav-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: پیوست APK به انتشار گیت‌هاب (فقط روی برچسب نسخه)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: بازار خیاو ${{ github.ref_name }}
+          body: |
+            نسخه اندروید بازار خیاو (بنگاه املاک آران).
+            برای استعلام قیمت هر ملک با ۰۹۱۴۴۵۷۳۹۲۸ تماس بگیرید.
+            توجه: این نسخه آزمایشی است و داده‌ها روی گوشی ذخیره می‌شوند.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
