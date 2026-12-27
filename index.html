@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بازار خیاو | بنگاه املاک آران</title>
+<meta name="description" content="بازار محلی خرید، فروش، رهن و اجاره املاک شهرستان مشگین‌شهر و شهرهای تابعه — بنگاه املاک آران. برای استعلام قیمت تماس بگیرید: ۰۹۱۴۴۵۷۳۹۲۸">
+<meta name="theme-color" content="#0e3a5d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-img" alt="قلعه ارشق و قله ساوالان از سمت مشگین‌شهر"
+       src="https://commons.wikimedia.org/wiki/Special:FilePath/Arshoq_Castle_and_Sabalan.jpg?width=1600"
+       onerror="this.style.display='none'">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon.svg" alt="نشان بازار خیاو">
+      <div>
+        <h1>بازار خیاو</h1>
+        <p>کانال اختصاصی املاک آران · <span dir="ltr">@bazarxiyav</span></p>
+      </div>
+    </div>
+    <p class="hero-text">خرید، فروش، رهن و اجاره املاک در شهرستان مشگین‌شهر و شهرهای تابعه؛ همه هماهنگی‌ها از مسیر بنگاه املاک آران.</p>
+    <div class="hero-actions">
+      <a class="btn btn-call" href="tel:+989144573928">تماس با آران: ۰۹۱۴۴۵۷۳۹۲۸</a>
+      <button class="btn btn-ghost" id="installBtn" hidden>نصب اپلیکیشن</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="بخش‌های اپلیکیشن">
+  <button data-view="listings" class="tab active">آگهی‌ها</button>
+  <button data-view="submit" class="tab">ثبت آگهی</button>
+  <button data-view="demand" class="tab">ثبت تقاضا</button>
+  <button data-view="register" class="tab">ثبت‌نام</button>
+  <button data-view="mine" class="tab">درخواست‌های من</button>
+  <button data-view="about" class="tab">درباره و تماس</button>
+</nav>
+
+<main>
+  <!-- آگهی‌ها -->
+  <section id="view-listings" class="view active">
+    <form id="filters" class="card filters">
+      <div class="field">
+        <label for="fType">نوع معامله</label>
+        <select id="fType">
+          <option value="">همه</option>
+          <option value="sale">فروش</option>
+          <option value="mortgage">رهن</option>
+          <option value="rent">اجاره</option>
+          <option value="mortgage-rent">رهن و اجاره</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fKind">نوع ملک</label>
+        <select id="fKind">
+          <option value="">همه</option>
+          <option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option>
+          <option>باغ</option><option>مغازه و تجاری</option><option>روستایی</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fCity">شهر</label>
+        <select id="fCity"><option value="">همه شهرها</option></select>
+      </div>
+      <div class="field">
+        <label for="fDistrict">بخش / دهستان</label>
+        <select id="fDistrict"><option value="">همه</option></select>
+      </div>
+      <div class="field">
+        <label for="fPlace">محله یا روستا</label>
+        <select id="fPlace"><option value="">همه</option></select>
+      </div>
+      <div class="field grow">
+        <label for="fQuery">جست‌وجو (نام محله، روستا یا عنوان)</label>
+        <input id="fQuery" type="search" placeholder="مثلاً کوی فرهنگیان">
+      </div>
+      <div class="field">
+        <label for="fSort">مرتب‌سازی</label>
+        <select id="fSort">
+          <option value="new">تازه‌ترین</option>
+          <option value="area-desc">بیشترین متراژ</option>
+          <option value="area-asc">کمترین متراژ</option>
+        </select>
+      </div>
+    </form>
+    <p class="hint" id="resultCount"></p>
+    <div id="listingGrid" class="grid"></div>
+    <p class="empty" id="emptyList" hidden>آگهی‌ای با این مشخصات پیدا نشد. فیلترها را کمتر کنید یا تقاضای خود را ثبت کنید تا بنگاه آران پیگیری کند.</p>
+  </section>
+
+  <!-- ثبت آگهی -->
+  <section id="view-submit" class="view">
+    <form id="listingForm" class="card form">
+      <h2>ثبت آگهی ملک</h2>
+      <p class="hint">آگهی پس از بررسی بنگاه املاک آران منتشر می‌شود. شماره تماس و نشانی دقیق شما برای عموم نمایش داده نمی‌شود و همه هماهنگی‌ها از مسیر آران است.</p>
+      <div class="row">
+        <div class="field"><label>نوع معامله *</label>
+          <select name="type" required>
+            <option value="sale">فروش</option><option value="mortgage">رهن</option>
+            <option value="rent">اجاره</option><option value="mortgage-rent">رهن و اجاره</option>
+          </select></div>
+        <div class="field"><label>نوع ملک *</label>
+          <select name="kind" required>
+            <option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option>
+            <option>باغ</option><option>مغازه و تجاری</option><option>روستایی</option>
+          </select></div>
+      </div>
+      <div class="field"><label>عنوان آگهی *</label>
+        <input name="title" required maxlength="90" placeholder="مثلاً آپارتمان دوخوابه نوساز"></div>
+      <div class="row">
+        <div class="field"><label>شهر *</label><select name="city" class="citySelect" required></select></div>
+        <div class="field"><label>بخش / دهستان</label><select name="district" class="districtSelect"></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>محله یا روستا (گزینه سریع)</label><select name="place" class="placeSelect"></select></div>
+        <div class="field"><label>یا نام محله / روستا را بنویسید</label>
+          <input name="placeFree" maxlength="60" placeholder="نام محله یا روستا"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>متراژ (متر مربع)</label><input name="area" type="number" min="1" inputmode="numeric"></div>
+        <div class="field"><label>تعداد اتاق</label><input name="rooms" type="number" min="0" inputmode="numeric"></div>
+        <div class="field"><label>سال ساخت</label><input name="buildYear" type="number" min="1300" max="1500" inputmode="numeric"></div>
+      </div>
+      <div class="field"><label>توضیحات</label>
+        <textarea name="description" rows="4" maxlength="1200" placeholder="امکانات، سند، دسترسی و هر نکته مهم دیگر"></textarea></div>
+      <div class="field"><label>عکس و ویدئو ملک</label>
+        <input name="media" type="file" accept="image/*,video/*" multiple>
+        <div class="media-preview" id="mediaPreview"></div>
+        <p class="hint">در این نسخه، پیش‌نمایش فایل‌ها روی گوشی شما نشان داده می‌شود؛ بارگذاری نهایی روی سرور با راه‌اندازی نسخه عمومی انجام می‌شود.</p></div>
+      <div class="row">
+        <div class="field"><label>نام آگهی‌دهنده *</label><input name="ownerName" required maxlength="60"></div>
+        <div class="field"><label>شماره تماس (فقط نزد آران) *</label>
+          <input name="ownerPhone" required inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx"></div>
+      </div>
+      <div class="field"><label>نشانی دقیق (فقط نزد آران)</label><input name="exactAddress" maxlength="160"></div>
+      <button class="btn btn-primary" type="submit">ارسال برای بررسی آران</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ثبت تقاضا -->
+  <section id="view-demand" class="view">
+    <form id="demandForm" class="card form">
+      <h2>ثبت تقاضای خرید یا اجاره</h2>
+      <p class="hint">مشخصات ملکی را که می‌خواهید بنویسید؛ بنگاه املاک آران با شما تماس می‌گیرد.</p>
+      <div class="row">
+        <div class="field"><label>نوع تقاضا *</label>
+          <select name="type" required>
+            <option value="sale">خرید</option><option value="mortgage">رهن</option>
+            <option value="rent">اجاره</option><option value="mortgage-rent">رهن و اجاره</option>
+          </select></div>
+        <div class="field"><label>نوع ملک</label>
+          <select name="kind"><option value="">فرقی نمی‌کند</option>
+            <option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option>
+            <option>باغ</option><option>مغازه و تجاری</option><option>روستایی</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>شهر *</label><select name="city" class="citySelect" required></select></div>
+        <div class="field"><label>بخش / دهستان</label><select name="district" class="districtSelect"></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>محله یا روستا (گزینه سریع)</label><select name="place" class="placeSelect"></select></div>
+        <div class="field"><label>یا نام محله / روستا را بنویسید</label>
+          <input name="placeFree" maxlength="60" placeholder="نام محله یا روستا"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>حداقل متراژ</label><input name="minArea" type="number" min="1" inputmode="numeric"></div>
+        <div class="field"><label>تعداد اتاق</label><input name="rooms" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <div class="field"><label>توضیحات</label><textarea name="description" rows="3" maxlength="800"></textarea></div>
+      <div class="row">
+        <div class="field"><label>نام شما *</label><input name="name" required maxlength="60"></div>
+        <div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">ثبت تقاضا نزد آران</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ثبت‌نام -->
+  <section id="view-register" class="view">
+    <form id="registerForm" class="card form">
+      <h2>ثبت‌نام در بازار خیاو</h2>
+      <div class="field"><label>نقش شما *</label>
+        <select name="role" id="roleSelect" required>
+          <option value="buyer">خریدار / مستأجر</option>
+          <option value="seller">فروشنده / موجر</option>
+          <option value="agency">بنگاه همکار</option>
+        </select></div>
+      <div class="field" id="agencyNameField" hidden><label>نام بنگاه شما *</label>
+        <input name="agencyName" maxlength="80" placeholder="بنگاه‌های همکار با نام خودشان ثبت‌نام می‌کنند">
+        <p class="hint">ثبت‌نام بنگاه همکار پس از تأیید بنگاه املاک آران فعال می‌شود.</p></div>
+      <div class="row">
+        <div class="field"><label>نام و نام خانوادگی *</label><input name="name" required maxlength="60"></div>
+        <div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx"></div>
+      </div>
+      <div class="field"><label>شهر محل فعالیت</label><select name="city" class="citySelect"></select></div>
+      <button class="btn btn-primary" type="submit">ثبت‌نام</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- درخواست‌های من -->
+  <section id="view-mine" class="view">
+    <div class="card">
+      <h2>درخواست‌های ثبت‌شده من</h2>
+      <p class="hint">در این نسخه، درخواست‌ها روی همین گوشی ذخیره می‌شوند. با راه‌اندازی سرور عمومی، همه درخواست‌ها مستقیم به پنل بنگاه آران می‌رسند.</p>
+      <div id="mySubmissions"></div>
+    </div>
+  </section>
+
+  <!-- درباره -->
+  <section id="view-about" class="view">
+    <div class="card form">
+      <h2>درباره بازار خیاو</h2>
+      <p>بازار خیاو، بازار محلی خرید، فروش، رهن و اجاره املاک در شهرستان مشگین‌شهر و شهرهای تابعه آن است و زیر نظر <strong>بنگاه املاک آران</strong> اداره می‌شود. خریدار، فروشنده و بنگاه‌های همکار از مسیر آران به هم وصل می‌شوند و شماره تماس و نشانی دقیق آگهی‌دهنده برای عموم نمایش داده نمی‌شود.</p>
+      <p>برای استعلام قیمت هر ملک، با بنگاه املاک آران تماس بگیرید:</p>
+      <a class="btn btn-call" href="tel:+989144573928">۰۹۱۴۴۵۷۳۹۲۸</a>
+      <p>نشانی کانال: <span dir="ltr">@bazarxiyav</span></p>
+      <p class="hint">عکس کاور: قلعه ارشق و قله ساوالان از سمت مشگین‌شهر، عکاس Matthias Blume، از
+        <a href="https://commons.wikimedia.org/wiki/File:Arshoq_Castle_and_Sabalan.jpg" target="_blank" rel="noopener">ویکی‌مدیا کامنز</a>.</p>
+      <p class="hint">وضعیت نسخه: نسخه آزمایشی قابل نصب؛ داده‌ها فعلاً روی گوشی ذخیره می‌شوند و انتشار عمومی پس از راه‌اندازی سرور انجام می‌شود.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>بازار خیاو · بنگاه املاک آران · <a href="tel:+989144573928">۰۹۱۴۴۵۷۳۹۲۸</a> · <span dir="ltr">@bazarxiyav</span></p>
+</footer>
+
+<!-- جزئیات آگهی -->
+<div class="modal" id="detailModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="modal-close" id="detailClose" aria-label="بستن">×</button>
+    <div id="detailBody"></div>
+    <form id="inquiryForm" class="form">
+      <h3>درخواست بازدید / پیگیری از آران</h3>
+      <input type="hidden" name="listingId">
+      <div class="row">
+        <div class="field"><label>نام شما *</label><input name="name" required maxlength="60"></div>
+        <div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx"></div>
+      </div>
+      <div class="field"><label>پیام</label><textarea name="message" rows="2" maxlength="500" placeholder="مثلاً برای بازدید چه روزی مناسب است؟"></textarea></div>
+      <button class="btn btn-primary" type="submit">ارسال درخواست به آران</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+:root{
+  --blue:#0e3a5d; --blue2:#14608f; --orange:#f28c28; --orange2:#d9730d;
+  --bg:#f4f7fa; --card:#fff; --text:#1c2b36; --muted:#5d7282; --line:#dce6ee;
+  --radius:16px; --shadow:0 4px 18px rgba(14,58,93,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Sahel","Vazirmatn",Tahoma,system-ui,sans-serif;
+  font-size:16px; line-height:1.9;
+}
+h1,h2,h3{font-family:"Lalezar","Sahel",Tahoma,sans-serif; font-weight:400; line-height:1.4; margin:.2em 0 .5em}
+a{color:var(--blue2)}
+button,input,select,textarea{font:inherit}
+
+/* کاور */
+.hero{position:relative; color:#fff; background:linear-gradient(160deg,#0a2c47,#14608f 60%,#2a7fae); overflow:hidden}
+.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%}
+.hero-shade{position:absolute; inset:0; background:linear-gradient(to top,rgba(6,32,52,.88),rgba(6,32,52,.25) 55%,rgba(6,32,52,.15))}
+.hero-inner{position:relative; max-width:1080px; margin:0 auto; padding:28px 18px 34px}
+.brand{display:flex; align-items:center; gap:14px}
+.brand-mark{width:74px; height:74px; border-radius:50%; background:#fff; padding:6px; box-shadow:var(--shadow)}
+.brand h1{font-size:2.6rem; margin:0; text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.brand p{margin:0; opacity:.92}
+.hero-text{max-width:640px; margin:16px 0 18px; font-size:1.05rem; text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.hero-actions{display:flex; flex-wrap:wrap; gap:10px}
+
+/* دکمه‌ها */
+.btn{display:inline-block; border:0; cursor:pointer; text-decoration:none; text-align:center;
+  padding:10px 20px; border-radius:999px; font-weight:700; transition:transform .08s, background .15s}
+.btn:active{transform:scale(.98)}
+.btn-call{background:var(--orange); color:#fff}
+.btn-call:hover{background:var(--orange2)}
+.btn-primary{background:var(--blue); color:#fff; width:100%; padding:13px}
+.btn-primary:hover{background:var(--blue2)}
+.btn-ghost{background:rgba(255,255,255,.16); color:#fff; border:1.5px solid rgba(255,255,255,.7)}
+.btn-small{padding:7px 16px; font-size:.92rem}
+
+/* زبانه‌ها */
+.tabs{position:sticky; top:0; z-index:20; display:flex; gap:6px; overflow-x:auto;
+  background:var(--card); padding:10px 12px; box-shadow:0 2px 10px rgba(14,58,93,.08); scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; border:1.5px solid var(--line); background:#fff; color:var(--blue);
+  padding:7px 18px; border-radius:999px; cursor:pointer; font-weight:700}
+.tab.active{background:var(--blue); color:#fff; border-color:var(--blue)}
+
+main{max-width:1080px; margin:0 auto; padding:18px 14px 40px}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:18px}
+.hint{color:var(--muted); font-size:.93rem}
+.empty{text-align:center; color:var(--muted); padding:30px 10px}
+
+/* فرم‌ها و فیلترها */
+.filters{display:flex; flex-wrap:wrap; gap:12px; align-items:end}
+.field{display:flex; flex-direction:column; gap:4px; min-width:150px}
+.field.grow{flex:1 1 200px}
+.field label{font-size:.9rem; color:var(--muted); font-weight:700}
+input,select,textarea{
+  border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff; color:var(--text); width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue2); border-color:transparent}
+.form .row{display:flex; flex-wrap:wrap; gap:12px}
+.form .row .field{flex:1 1 180px}
+.form .field{margin-bottom:12px}
+.form-msg{color:#137547; font-weight:700; min-height:1.6em}
+.media-preview{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+.media-preview img,.media-preview video{width:130px; height:95px; object-fit:cover; border-radius:12px; border:1px solid var(--line)}
+
+/* کارت آگهی */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px}
+.listing{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+.listing-media{position:relative; height:175px; background:linear-gradient(150deg,#dcebf5,#a9cbe2)}
+.listing-media img{width:100%; height:100%; object-fit:cover; display:block}
+.listing-media .placeholder{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--blue); font-family:"Lalezar",Tahoma,sans-serif; font-size:1.3rem}
+.badge{position:absolute; top:10px; inset-inline-start:10px; background:var(--orange); color:#fff;
+  padding:2px 12px; border-radius:999px; font-size:.82rem; font-weight:700}
+.badge-sample{inset-inline-start:auto; inset-inline-end:10px; background:rgba(14,58,93,.85)}
+.listing-body{padding:16px; display:flex; flex-direction:column; gap:6px; flex:1}
+.listing-body h3{margin:0; font-size:1.25rem; color:var(--blue)}
+.meta{color:var(--muted); font-size:.93rem}
+.specs{display:flex; flex-wrap:wrap; gap:6px}
+.specs span{background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:1px 11px; font-size:.87rem}
+.call-note{margin-top:auto; padding-top:10px; border-top:1px dashed var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.call-note strong{color:var(--orange2)}
+
+/* درخواست‌های من */
+.submission{border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px}
+.submission .status{color:var(--orange2); font-weight:700; font-size:.9rem}
+
+/* پنجره جزئیات */
+.modal{position:fixed; inset:0; z-index:50; background:rgba(8,30,48,.62);
+  display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:22px 12px}
+.modal[hidden]{display:none}
+.modal-box{position:relative; background:#fff; border-radius:20px; max-width:640px; width:100%; padding:24px; box-shadow:var(--shadow)}
+.modal-close{position:absolute; top:10px; inset-inline-end:14px; border:0; background:transparent;
+  font-size:1.8rem; cursor:pointer; color:var(--muted); line-height:1}
+.detail-media img,.detail-media video{width:100%; max-height:320px; object-fit:cover; border-radius:14px; margin-bottom:8px}
+
+footer{background:var(--blue); color:#dcebf5; text-align:center; padding:20px 14px}
+footer a{color:#fff; font-weight:700; text-decoration:none}
+
+@media (max-width:560px){
+  .brand h1{font-size:2.1rem}
+  .brand-mark{width:58px; height:58px}
+  .field{min-width:calc(50% - 8px)}
+}
